@@ -1,89 +1,202 @@
+/* 1. Import Font Modern (Poppins) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* 2. Reset & Variable Warna */
+:root {
+    --primary-color: #4361ee;       /* Biru Modern */
+    --primary-hover: #3a56d4;
+    --bg-color: #f0f2f5;            /* Abu-abu terang ala Facebook/Dashboard */
+    --card-bg: #ffffff;
+    --text-dark: #2b2d42;
+    --text-grey: #8d99ae;
+    --danger-color: #ef233c;
+    --warning-color: #f7b801;
+    --success-color: #2ec4b6;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
 body {
     margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
     display: flex;
     justify-content: center;
-    padding-top: 50px;
-    color: #333;
+    min-height: 100vh;
 }
 
+/* 3. Container Card */
 .container {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    width: 90%;
-    max-width: 800px;
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 900px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.5s ease-in-out;
 }
 
+.form-container {
+    max-width: 450px; /* Lebih kecil untuk form input */
+}
+
+/* 4. Typography */
 .title {
     text-align: center;
-    margin-bottom: 25px;
-    color: #1e3c72;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 28px;
+    position: relative;
 }
 
-/* Form Styles */
-.form-container {
-    max-width: 400px;
+/* Garis hiasan di bawah judul */
+.title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
 }
+
+/* 5. Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+}
+.btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.actions {
+    text-align: right; /* Tombol tambah di kanan */
+    margin-bottom: 20px;
+}
+
+/* Tombol kecil di tabel */
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    margin: 0 2px;
+}
+
+.edit {
+    background-color: var(--warning-color);
+    color: #fff;
+}
+.delete {
+    background-color: var(--danger-color);
+}
+
+/* 6. Form Styling */
 .form label {
     display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-dark);
 }
+
 .form input {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid #eef0f5;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s;
     box-sizing: border-box;
 }
 
-/* Button Styles */
-.btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    text-decoration: none;
-    color: #333;
-    background: #e0e0e0;
-    transition: 0.3s;
+.form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
 }
-.btn.primary {
-    background: linear-gradient(135deg, #11998e, #38ef7d);
-    color: white;
-}
-.btn:hover {
-    transform: scale(1.05);
-}
-.btn-sm {
-    padding: 5px 10px;
-    border-radius: 4px;
-    text-decoration: none;
-    color: white;
-    font-size: 0.9em;
-}
-.edit { background-color: #f0ad4e; }
-.delete { background-color: #d9534f; }
 
-/* Table Styles */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-actions .btn {
+    flex: 1; /* Tombol memenuhi lebar */
+    text-align: center;
+}
+.form-actions .btn[href] {
+    background-color: #e0e0e0; /* Tombol Batal warna abu */
+    color: #333;
+}
+
+/* 7. Modern Table */
+.table-responsive {
+    overflow-x: auto;
+}
+
 .item-table {
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
 }
-.item-table th, .item-table td {
-    padding: 12px;
+
+.item-table th {
+    background-color: #f8f9fa;
+    color: var(--text-grey);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 15px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 2px solid #eee;
 }
-.actions {
-    margin-bottom: 20px;
-    text-align: center;
+
+.item-table td {
+    padding: 15px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+/* Efek Hover pada baris tabel */
+.item-table tr:hover td {
+    background-color: #f1f5f9;
+}
+
+.item-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 8. Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
