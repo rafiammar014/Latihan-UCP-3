@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventaris Gudang</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Stok Gudang</h1>
+        <div class="actions">
+            <a href="{{ url_for('add') }}"><button class="btn primary">Tambah Barang</button></a>
+        </div>
+        
+        <table class="item-table">
+            <thead>
+                <tr>
+                    <th>Nama Barang</th>
+                    <th>Stok</th>
+                    <th>Harga (Rp)</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.nama_barang }}</td>
+                    <td>{{ item.stok }} unit</td>
+                    <td>Rp {{ item.harga }}</td>
+                    <td>
+                        <a href="{{ url_for('edit', id=item.id) }}" class="btn-sm edit">Edit</a>
+                        <a href="{{ url_for('delete', id=item.id) }}" class="btn-sm delete" onclick="return confirm('Hapus barang ini?')">Hapus</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">Belum ada data barang.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
